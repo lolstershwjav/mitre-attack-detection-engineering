@@ -1,5 +1,7 @@
 # ATT&CK Sentinel
 
+[![Tests](https://github.com/lolstershwjav/mitre-attack-detection-engineering/actions/workflows/tests.yml/badge.svg)](https://github.com/lolstershwjav/mitre-attack-detection-engineering/actions/workflows/tests.yml)
+
 **A defensive Windows detection engineering lab mapped to MITRE ATT&CK.** ATT&CK Sentinel ingests normalized Sysmon/Windows Security events, applies explainable behavioral detections, correlates related activity, and exports analyst-ready JSON findings.
 
 ![ATT&CK Sentinel detection pipeline](docs/architecture.svg)
@@ -39,6 +41,10 @@ PYTHONPATH=src python -m attack_sentinel.cli data/sample_events.jsonl --output f
 ## Demonstration
 
 The included synthetic JSONL fixture has five events: two benign/context events and three suspicious events. The CLI produces three explainable alerts, including a correlated scheduled-task chain. See [sample findings](docs/sample-findings.json).
+
+### Interactive report viewer
+
+Run `python -m http.server 8000 --directory docs` from the repository root and open `http://localhost:8000/`. Filter synthetic findings by severity or search for hosts, rules and techniques. Expand individual findings to inspect their evidence. This viewer displays the bundled sample report; it does not execute detections in the browser.
 
 ## Input schema
 
